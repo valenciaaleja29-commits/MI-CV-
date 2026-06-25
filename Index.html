@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alejandra Valencia Calderón | Contadora Pública &amp; Especialista Tributaria</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #3B1F2B;
+    --blue:   #C06080;
+    --blue-lt:#D4789A;
+    --slate:  #FDF5F0;
+    --gold:   #E8B4A0;
+    --white:  #FFFFFF;
+    --gray:   #9A7A85;
+    --text:   #3B1F2B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV BAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(59,31,43,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+    border-bottom: 1px solid rgba(232,180,160,0.3);
+  }
+  .nav-brand {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 60px 60px;
+    gap: 60px;
+    background: linear-gradient(135deg, var(--navy) 0%, #5a2a3a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* decorative grid lines */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(192,96,128,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,96,128,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-right { position: relative; z-index: 1; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1.5px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .gold-rule {
+    display: block;
+    width: 80px; height: 2.5px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 22px;
+  }
+
+  .hero-title {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 380px;
+  }
+  .hero-title strong { color: var(--white); font-weight: 600; }
+
+  .tagline {
+    margin-top: 28px;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+    max-width: 360px;
+    border-left: 2px solid var(--blue);
+    padding-left: 16px;
+  }
+
+  /* CTA buttons */
+  .cta-row { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-lt); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(232,180,160,0.5);
+    color: var(--gold);
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(232,180,160,0.1); }
+
+  /* ── PHOTO + STATS CARD ── */
+  .profile-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+  }
+  .photo-block {
+    background: linear-gradient(160deg, #4a2232 0%, #6e3350 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 36px 0 0;
+    position: relative;
+  }
+  /* Professional SVG Avatar */
+  .avatar-wrap {
+    width: 160px; height: 190px;
+    position: relative;
+  }
+  .avatar-wrap svg { width: 100%; height: 100%; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(232,180,160,0.1);
+  }
+  .stat-cell {
+    background: rgba(59,31,43,0.75);
+    padding: 20px 22px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { font-size: 1rem; color: var(--gold); }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 5px;
+  }
+
+  /* ── MAIN CONTENT SECTION ── */
+  main {
+    background: var(--slate);
+    padding: 80px 60px;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 48px;
+    position: relative;
+    padding-bottom: 16px;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 48px; height: 2.5px;
+    background: var(--gold);
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 72px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px;
+    border-top: 3px solid var(--blue);
+    box-shadow: 0 2px 16px rgba(10,22,40,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(10,22,40,0.1); }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: #FDE8E8;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.8; }
+  .service-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── TWO-COL LAYOUT for Experiencia + Educación ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 72px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 28px; }
+  .timeline-item { position: relative; padding-left: 20px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 3.5px; top: 18px;
+    width: 1px;
+    height: calc(100% + 16px);
+    background: rgba(30,95,212,0.18);
+  }
+  .timeline-item:last-child::after { display: none; }
+
+  .tl-period {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tl-role { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .tl-company { font-size: 0.82rem; color: var(--blue); font-weight: 600; margin-bottom: 6px; }
+  .tl-note { font-size: 0.8rem; color: var(--gray); line-height: 1.55; }
+
+  /* Badges de educación */
+  .edu-cards { display: flex; flex-direction: column; gap: 16px; }
+  .edu-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex; gap: 16px; align-items: flex-start;
+    box-shadow: 0 1px 8px rgba(59,31,43,0.08);
+  }
+  .edu-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .edu-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+  .edu-degree { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+  .edu-inst { font-size: 0.78rem; color: var(--blue); font-weight: 600; margin-top: 2px; }
+  .edu-year { font-size: 0.72rem; color: var(--gray); margin-top: 2px; }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 44px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+  .contact-strip h2 {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .contact-strip p { font-size: 0.88rem; color: rgba(255,255,255,0.55); max-width: 460px; }
+  .contact-items { display: flex; flex-direction: column; gap: 12px; }
+  .contact-row {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .contact-row svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+  .contact-row span { font-size: 0.84rem; color: rgba(255,255,255,0.8); }
+  .contact-row a { color: rgba(255,255,255,0.8); text-decoration: none; }
+  .contact-row a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #261018;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 90px 24px 48px;
+      gap: 40px;
+      text-align: center;
+    }
+    .eyebrow { justify-content: center; }
+    .hero-title, .tagline { max-width: 100%; }
+    .gold-rule { margin: 20px auto 22px; }
+    .cta-row { justify-content: center; }
+
+    .profile-card { max-width: 360px; margin: 0 auto; }
+
+    main { padding: 56px 24px; }
+
+    .two-col { grid-template-columns: 1fr; }
+
+    .contact-strip {
+      grid-template-columns: 1fr;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .contact-row { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">AVC · Finanzas &amp; Tributaria</span>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Contadora Pública &amp; Especialista Tributaria</div>
+
+    <h1 class="hero-name">Alejandra<br>Valencia<br>Calderón</h1>
+    <span class="gold-rule"></span>
+
+    <p class="hero-title">
+      <strong>Más de 6 años de experiencia</strong> en contabilidad, tributaria corporativa
+      y coordinación fiscal para empresas en Colombia.
+    </p>
+
+    <p class="tagline">
+      Optimizo la carga tributaria de tu empresa con estrategia, precisión
+      y total cumplimiento normativo ante la DIAN.
+    </p>
+
+    <div class="cta-row">
+      <a href="#contacto" class="btn-primary">Solicitar asesoría</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="profile-card">
+      <!-- Professional illustrated avatar -->
+      <div class="photo-block">
+        <div class="avatar-wrap">
+          <svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg">
+            <!-- Suit jacket -->
+            <path d="M0 190 Q0 145 30 135 L55 125 L80 145 L105 125 L130 135 Q160 145 160 190 Z" fill="#0A1628"/>
+            <!-- Collar / shirt -->
+            <path d="M60 130 L80 145 L100 130 L95 120 L80 128 L65 120 Z" fill="#1E5FD4"/>
+            <!-- Lapels -->
+            <path d="M55 125 L72 118 L80 128 L65 138 Z" fill="#132040"/>
+            <path d="M105 125 L88 118 L80 128 L95 138 Z" fill="#132040"/>
+            <!-- Neck -->
+            <ellipse cx="80" cy="115" rx="14" ry="12" fill="#5C3B1E"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="82" rx="34" ry="38" fill="#7B4A22"/>
+            <!-- Hair -->
+            <path d="M46 75 Q48 42 80 38 Q112 42 114 75 Q108 55 80 52 Q52 55 46 75 Z" fill="#1A0A00"/>
+            <path d="M46 78 Q44 60 50 50 Q44 68 46 88 Z" fill="#1A0A00"/>
+            <path d="M114 78 Q116 60 110 50 Q116 68 114 88 Z" fill="#1A0A00"/>
+            <!-- Natural hair volume top -->
+            <ellipse cx="80" cy="50" rx="30" ry="16" fill="#1A0A00"/>
+            <!-- Eyes -->
+            <ellipse cx="68" cy="82" rx="5" ry="5.5" fill="#fff"/>
+            <ellipse cx="92" cy="82" rx="5" ry="5.5" fill="#fff"/>
+            <ellipse cx="68.5" cy="82.5" rx="3.2" ry="3.5" fill="#2a1200"/>
+            <ellipse cx="92.5" cy="82.5" rx="3.2" ry="3.5" fill="#2a1200"/>
+            <!-- Eyebrows -->
+            <path d="M62 76 Q68 73 74 76" stroke="#1A0A00" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M86 76 Q92 73 98 76" stroke="#1A0A00" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Nose -->
+            <path d="M76 92 Q80 97 84 92" stroke="#5C3018" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Smile -->
+            <path d="M70 104 Q80 112 90 104" stroke="#5C3018" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Earrings - small gold dots -->
+            <circle cx="46" cy="90" r="3" fill="#C9A84C"/>
+            <circle cx="114" cy="90" r="3" fill="#C9A84C"/>
+            <!-- Gold pin on jacket -->
+            <circle cx="90" cy="148" r="3.5" fill="#C9A84C"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-num">6<span>+</span></div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Títulos académicos</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Sectores atendidos</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Cumplimiento DIAN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- SERVICIOS -->
+  <div id="servicios">
+    <p class="section-label">Lo que ofrezco</p>
+    <h2 class="section-title">Servicios profesionales</h2>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 7H6a2 2 0 00-2 2v9a2 2 0 002 2h9a2 2 0 002-2v-3"/><path d="M9 15h3l8.5-8.5a1.5 1.5 0 00-3-3L9 12v3"/></svg>
+      </div>
+      <h3>Contabilidad Tributaria</h3>
+      <p>Registro, análisis y presentación de estados financieros con enfoque tributario para personas naturales y empresas.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Coordinación de Impuestos</h3>
+      <p>Planeación, liquidación y presentación de declaraciones de renta, IVA, retención en la fuente e ICA ante la DIAN.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Asesoría en Legislación Tributaria</h3>
+      <p>Interpretación y aplicación de la normativa fiscal vigente para optimizar la posición impositiva de tu empresa.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Análisis Financiero</h3>
+      <p>Diagnóstico de la salud financiera, flujos de caja y proyecciones para la toma de decisiones estratégicas.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Revisoría Fiscal</h3>
+      <p>Auditoría independiente del control interno y estados financieros para garantizar transparencia y fiabilidad.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Consultoría Empresarial</h3>
+      <p>Acompañamiento integral en la estructuración contable y tributaria para nuevas empresas o procesos de reorganización.</p>
+    </div>
+
+  </div>
+
+  <!-- EXPERIENCIA + EDUCACIÓN -->
+  <div id="experiencia">
+    <p class="section-label">Trayectoria</p>
+    <h2 class="section-title">Experiencia &amp; Formación</h2>
+  </div>
+
+  <div class="two-col">
+
+    <!-- Experiencia -->
+    <div>
+      <h3 style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);margin-bottom:28px;">Experiencia laboral</h3>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="tl-period">Ago 2022 – Oct 2023 · 13 meses</div>
+          <div class="tl-role">Contadora Tributaria</div>
+          <div class="tl-company">CONIX SAS</div>
+          <p class="tl-note">Gestión contable y tributaria integral. Elaboración y presentación de declaraciones ante la DIAN.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-period">Hasta Ago 2022 · 5 años 3 meses</div>
+          <div class="tl-role">Coordinadora de Impuestos</div>
+          <div class="tl-company">Tiendas de Ropa Íntima SA</div>
+          <p class="tl-note">Liderazgo del área tributaria, coordinación de impuestos nacionales y locales, gestión de auditorías y revisión de controles internos.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Educación -->
+    <div>
+      <h3 style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);margin-bottom:28px;">Formación académica</h3>
+      <div class="edu-cards">
+
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="edu-degree">Especialista en Legislación Tributaria</div>
+            <div class="edu-inst">Universidad Autónoma Latinoamericana</div>
+            <div class="edu-year">Graduada 2015</div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="edu-degree">Contadora Pública</div>
+            <div class="edu-inst">Universidad de Medellín</div>
+            <div class="edu-year">Graduada 2008</div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          </div>
+          <div>
+            <div class="edu-degree">Bachiller Académico</div>
+            <div class="edu-inst">Colegio San Francisco de Asís</div>
+            <div class="edu-year">Graduada 2000</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTACTO -->
+  <div id="contacto">
+    <div class="contact-strip">
+      <div>
+        <h2>¿Necesitas una contadora de confianza?</h2>
+        <p>Estoy disponible para asesorías, revisoría fiscal y gestión tributaria en Medellín y de forma virtual en todo Colombia.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>3113419982</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span><a href="mailto:valencia.aleja29@gmail.com">valencia.aleja29@gmail.com</a></span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Medellín, Antioquia — Colombia</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          <span>T.P. [No. Tarjeta Profesional]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2024 Alejandra Valencia Calderón · Contadora Pública &amp; Especialista Tributaria · Medellín, Colombia
+</footer>
+
+</body>
+</html>
